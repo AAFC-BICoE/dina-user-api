@@ -67,8 +67,8 @@ public class UserAuthorizationService extends PermissionAuthorizationService {
   }
 
   public void authorizeFindOne(DinaUserDto resource) {
-    if (!isSuperUserOrHigher(authenticatedUser) &&
-        isNotSameUser(resource, authenticatedUser)) {
+    if (!isSameUser(resource, authenticatedUser) &&
+        !isSuperUserOrHigher(authenticatedUser)) {
       throw new AccessDeniedException("You can only view your own record");
     }
   }
@@ -116,16 +116,17 @@ public class UserAuthorizationService extends PermissionAuthorizationService {
    * @param second
    * @return
    */
-  private static boolean isSameUser(DinaUserDto first, DinaAuthenticatedUser second) {
-    if (StringUtils.isBlank(first.getInternalId()) || StringUtils.isBlank(second.getInternalIdentifier())) {
+  private static boolean isSameUser(
+      DinaUserDto first, DinaAuthenticatedUser second) {
+
+    if (first == null || second == null ||
+        StringUtils.isBlank(first.getInternalId()) ||
+        StringUtils.isBlank(second.getInternalIdentifier())) {
       return false;
     }
 
-    return second.getInternalIdentifier().equalsIgnoreCase(first.getInternalId());
-  }
-
-  private static boolean isNotSameUser(DinaUserDto first, DinaAuthenticatedUser second) {
-    return !second.getInternalIdentifier().equalsIgnoreCase(first.getInternalId());
+    return second.getInternalIdentifier()
+        .equalsIgnoreCase(first.getInternalId());
   }
 
   public static DinaRole findHighestRole(DinaAuthenticatedUser authenticatedUser) {
