@@ -148,6 +148,29 @@ public class UserRepoTest {
   }
 
   @Test
+  void findOne_WhenUserWithoutRolesRequestsSelf_RecordReturned()
+      throws ResourceNotFoundException, ResourceGoneException {
+
+    mockAuthenticatedUserWithPersistedAndRoles(null, Set.of());
+
+    DinaUserDto result = userRepository.getOne(persistedUUID).getDto();
+
+    assertEquals(persisted.getInternalId(), result.getInternalId());
+  }
+
+  @Test
+  @WithMockKeycloakUser(
+      internalIdentifier = "34e1de96-cc79-4ce1-8cf6-d0be70ec7bed",
+      groupRole = {},
+      adminRole = {})
+  void findOne_WhenUserWithoutRolesRequestsOtherRecord_ThrowsForbidden() {
+
+    assertThrows(
+        AccessDeniedException.class,
+        () -> userRepository.getOne(persistedUUID));
+  }
+
+  @Test
   void findAll_WhenGuest_UserRecordReturned() {
     mockAuthenticatedUserWithPersisted("dao/guest");
     DinaRepositoryV2.PagedResource<JsonApiDto<DinaUserDto>> results = userRepository.getAll(QueryComponent.EMPTY);
@@ -420,7 +443,10 @@ public class UserRepoTest {
 
     // Create the DinaAuthenticatedUser with roles per group
     Map<String, Set<DinaRole>> rolesPerGroup = new HashMap<>();
-    rolesPerGroup.put(group, groupRoles);
+
+    if (group != null) {
+      rolesPerGroup.put(group, groupRoles);
+    }
 
     DinaAuthenticatedUser user = DinaAuthenticatedUser.builder()
       .username("test-user")
