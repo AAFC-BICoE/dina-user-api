@@ -12,7 +12,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.0.9</version>
+    <version>4.1.4</version>
   </parent>
 
   <properties>
@@ -35,7 +35,7 @@
     <asciidoctor-maven-plugin.version>2.0.0</asciidoctor-maven-plugin.version>
     <asciidoctorj.diagram.version>2.0.2</asciidoctorj.diagram.version>
 
-    <dina-base-api.version>1.0</dina-base-api.version>
+    <dina-base-api.version>1.5</dina-base-api.version>
     <commons-text>1.15.0</commons-text>
     <keycloak-admin-client.version>26.8.1</keycloak-admin-client.version>
     <resteasy.version>7.0.3.Final</resteasy.version>
