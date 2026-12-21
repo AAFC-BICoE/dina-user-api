@@ -34,10 +34,6 @@
   </suppress>
   <suppress>
     <notes>Keycloak Server related</notes>
-    <cve>CVE-2023-6787</cve>
-  </suppress>
-  <suppress>
-    <notes>Keycloak Server related</notes>
     <cve>CVE-2024-1132</cve>
   </suppress>
   <suppress>
@@ -51,5 +47,14 @@
   <suppress>
     <notes>Not applicable, no header set</notes>
     <cve>CVE-2026-22732</cve>
+  </suppress>
+    <suppress>
+      <notes>Spring Security 5</notes>
+      <cve>CVE-2018-1258</cve>
+  </suppress>
+  <suppress>
+    <notes>False positive: Spring Boot spring-boot-liquibase 4.0.9 was identified as Liquibase 4.0.9; resolved liquibase-core is 5.0.4.</notes>
+    <cpe>cpe:2.3:a:liquibase:liquibase:4.0.9:*:*:*:*:*:*:*</cpe>
+    <cve>CVE-2022-0839</cve>
   </suppress>
 </suppressions>
