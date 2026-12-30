@@ -12,7 +12,6 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.TestPropertySource;
 
 import ca.gc.aafc.dina.testsupport.PostgresTestContainerInitializer;
-import ca.gc.aafc.dina.testsupport.TransactionTestingHelper;
 import ca.gc.aafc.dina.user.api.DinaUserModuleApiLauncher;
 import ca.gc.aafc.dina.user.api.config.UserModuleTestConfiguration;
 import ca.gc.aafc.dina.user.api.entity.Notification;
@@ -29,11 +28,6 @@ public class ExpiredNotificationServiceIT {
 
   @Inject
   private ExpiredNotificationService expiredNotificationService;
-
-  @Inject
-  private TransactionTestingHelper transactionTestingHelper;
-
-  public static final String INTERVAL_2_WEEKS = "UPDATE object_upload SET created_on = created_on - interval '2 weeks'";
 
   @Test
   @Transactional

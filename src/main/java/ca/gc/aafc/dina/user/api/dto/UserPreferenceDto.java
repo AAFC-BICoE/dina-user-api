@@ -5,8 +5,10 @@ import org.javers.core.metamodel.annotation.PropertyName;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.toedter.spring.hateoas.jsonapi.JsonApiId;
 import com.toedter.spring.hateoas.jsonapi.JsonApiTypeForClass;
 
+import ca.gc.aafc.dina.dto.JsonApiResource;
 import ca.gc.aafc.dina.dto.RelatedEntity;
 import ca.gc.aafc.dina.user.api.entity.ExportColumnSelection;
 import ca.gc.aafc.dina.user.api.entity.UserPreference;
@@ -28,11 +30,11 @@ import lombok.Setter;
 @AllArgsConstructor
 @RelatedEntity(UserPreference.class)
 @JsonApiTypeForClass(UserPreferenceDto.TYPENAME)
-public class UserPreferenceDto implements ca.gc.aafc.dina.dto.JsonApiResource {
+public class UserPreferenceDto implements JsonApiResource {
 
   public static final String TYPENAME = "user-preference";
 
-  @com.toedter.spring.hateoas.jsonapi.JsonApiId
+  @JsonApiId
   @Id
   @PropertyName("id")
   private UUID uuid;
@@ -42,6 +44,7 @@ public class UserPreferenceDto implements ca.gc.aafc.dina.dto.JsonApiResource {
   @JsonInclude(JsonInclude.Include.NON_NULL)
   private Map<String, Object> savedSearches;
 
+  @Builder.Default
   private List<ExportColumnSelection> savedExportColumnSelection = List.of();
 
   private UUID userId;
