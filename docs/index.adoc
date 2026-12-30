@@ -11,3 +11,5 @@ mvn checkstyle:check com.github.spotbugs:spotbugs-maven-plugin:check
 :leveloffset: 1
 
 include::permissions.adoc[]
+
+include::api.adoc[]
